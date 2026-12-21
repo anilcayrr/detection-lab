@@ -1,0 +1,51 @@
+title: Windows Brute Force - Many Failed Logons From One Source
+id: 7a1c5e90-42d3-4b8f-b6e1-9d0f3a2c8b57
+name: win_bruteforce_correlation
+status: experimental
+description: Detects 10 or more failed logons (4625) from the same IpAddress within 5 minutes.
+references:
+    - https://attack.mitre.org/techniques/T1110/001/
+author: <adin>
+date: 2026-12-21
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+correlation:
+    type: event_count
+    rules:
+        - win_failed_logon
+    group-by:
+        - IpAddress
+    timespan: 5m
+    condition:
+        gte: 10
+falsepositives:
+    - Misconfigured service or application retrying with stale credentials
+    - Shared NAT or proxy address
+level: medium
+---
+title: Windows Password Spraying - Many Accounts From One Source
+id: e4b09d37-6a52-4c18-93f7-1b8c5d2a7f04
+name: win_password_spraying_correlation
+status: experimental
+description: Detects failed logons (4625) against 5 or more distinct accounts from the same IpAddress within 5 minutes.
+references:
+    - https://attack.mitre.org/techniques/T1110/003/
+author: <adin>
+date: 2026-12-21
+tags:
+    - attack.credential-access
+    - attack.t1110.003
+correlation:
+    type: value_count
+    rules:
+        - win_failed_logon
+    group-by:
+        - IpAddress
+    timespan: 5m
+    condition:
+        gte: 5
+        field: TargetUserName
+falsepositives:
+    - Vulnerability scanners or identity audits run by the security team
+level: high

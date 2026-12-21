@@ -1,0 +1,26 @@
+title: Windows Failed Logon
+id: 3d8f6a14-9c27-4e5b-8a10-5f2b7c9e4d63
+name: win_failed_logon
+status: experimental
+description: |
+    Detects a failed Windows logon (Security Event ID 4625).
+    Single events are low signal; see the correlation rules in
+    win_bruteforce_correlation.yml.
+references:
+    - https://attack.mitre.org/techniques/T1110/
+author: <adin>
+date: 2026-12-21
+tags:
+    - attack.credential-access
+    - attack.t1110
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+    condition: selection
+falsepositives:
+    - Users mistyping passwords
+    - Expired credentials used by services or scheduled tasks
+level: low
