@@ -1,0 +1,28 @@
+title: SSH Brute Force - Multiple Failed Logins From One Source
+id: b2e94a7d-31c8-4f65-a0d3-7e58c1b9d246
+name: ssh_bruteforce_correlation
+status: experimental
+description: |
+    Detects 5 or more failed SSH password logins from the same source IP
+    within one minute. Mirrors the logic of detectors/ssh_bruteforce_detector.py.
+    Requires the log pipeline to extract the source address into the field src_ip.
+references:
+    - https://attack.mitre.org/techniques/T1110/
+author: <adin>
+date: 2026-12-21
+tags:
+    - attack.credential-access
+    - attack.t1110
+correlation:
+    type: event_count
+    rules:
+        - ssh_failed_password
+    group-by:
+        - src_ip
+    timespan: 1m
+    condition:
+        gte: 5
+falsepositives:
+    - Shared NAT address where several users mistype passwords at once
+    - Vulnerability scanners run by the security team
+level: medium
